@@ -2,6 +2,7 @@
 Модуль для чтения финансовых транзакций из CSV и Excel файлов.
 """
 
+import json
 import csv
 from typing import Any, Dict, List
 

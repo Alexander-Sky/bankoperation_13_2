@@ -3,6 +3,10 @@
 Предоставляет интерактивный интерфейс для выбора файла, фильтрации и сортировки.
 """
 
+from src.processing import filter_by_state, sort_by_date
+from src.search_utils import search_by_description
+from src.utils import filter_by_currency
+
 import logging
 from typing import List, Dict, Any
 
