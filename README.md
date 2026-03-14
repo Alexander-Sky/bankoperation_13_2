@@ -1,7 +1,9 @@
 # Банковский виджет операций
 ## Описание проекта
 
-Проект представляет собой набор инструментов для обработки банковских операций. Основные функции включают фильтрацию и сортировку операций по различным критериям.
+Проект представляет собой набор инструментов для обработки банковских операций. 
+Основные функции включают фильтрацию и сортировку операций по различным 
+критериям, а также интерактивный интерфейс для работы с транзакциями.
 
 ## Установка
 
@@ -14,52 +16,92 @@
 ### Установка проекта
 bash
 
-# Клонирование репозитория
+    # Клонирование репозитория
+
 git clone https://github.com/Alexander-Sky/bankoperation_13_2.git
 cd bankoperation_13_2
 
-## Установка зависимостей через Poetry
+    # Установка зависимостей через Poetry
 
 poetry install
 poetry shell
 
-# Установка инструментов разработки
+    # Установка инструментов разработки
 poetry add --group lint flake8 black isort mypy pytest
 poetry add --group dev pytest-cov
 
 # Структура проекта
 Основные модули
 
-    masks.py - функции маскирования номеров карт и счетов
+    masks.py             - функции маскирования номеров карт и счетов
 
-    widget.py - функции форматирования данных для отображения
+    widget.py            - функции форматирования данных для отображения
 
-    processing.py - функции обработки операций
+    processing.py        - функции обработки операций
 
-    generators.py - функции генерации тестовых данных
+    generators.py        - функции генерации тестовых данных
 
-    conftest.py - фикстуры для тестирования
+    conftest.py          - фикстуры для тестирования
 
-    external_api.py - работа с внешними API (курсы валют)
+    external_api.py      - работа с внешними API (курсы валют)
 
     operations_parser.py - парсер операций из JSON
 
-    utils.py - вспомогательные функции
+    utils.py             - вспомогательные функции
     
-    file_readers.py - чтение финансовых операций из CSV и Excel файлов
+    file_readers.py      - чтение финансовых операций из CSV и Excel файлов
 
-## Работа с файлами
+    search_utils.py      - Новое! Поиск по описанию и подсчёт категорий
+
+    main.py	             - Новое! Интерактивный интерфейс программы
+
+# Новые возможности в версии 13.2
+
+## Поиск по описанию
+
+Функция search_by_description позволяет находить транзакции по ключевым словам в описании с использованием регулярных выражений.
+
 python
 
-from src.file_readers import read_csv_file, read_excel_file
+from src.search_utils import search_by_description
 
-# Чтение CSV файла
-csv_transactions = read_csv_file('data/transactions.csv')
+    # Найти все переводы
+result = search_by_description(transactions, "Перевод")
 
-# Чтение Excel файла
-excel_transactions = read_excel_file('data/transactions_excel.xlsx')
 
-Инструменты разработки
+# Подсчёт категорий
+
+Функция count_by_categories подсчитывает количество транзакций в каждой категории.
+
+python
+
+from src.search_utils import count_by_categories
+
+categories = ["Перевод", "Открытие вклада", "Покупка"]
+stats = count_by_categories(transactions, categories)
+print(stats)  # {'Перевод': 55, 'Открытие вклада': 12, 'Покупка': 0}
+
+# Интерактивный интерфейс
+
+Запустите программу и следуйте инструкциям:
+
+bash
+
+poetry run python main.py
+Программа предложит:
+
+Выбрать тип файла (JSON, CSV, XLSX)
+
+Выбрать статус операций (EXECUTED, CANCELED, PENDING)
+
+Отсортировать по дате
+
+Отфильтровать по рублям
+
+Найти операции по ключевому слову
+
+
+## Инструменты разработки
 
     isort - сортировка импортов
 
@@ -74,36 +116,48 @@ excel_transactions = read_excel_file('data/transactions_excel.xlsx')
     coverage - измерение покрытия
 
 # Запуск
-Запуск тестов
+
+Запуск программы
+
 bash
 
-## Запуск всех тестов
-pytest
+poetry run python main.py
 
-## Запуск с измерением покрытия
-pytest --cov=src --cov-report=html
-
-Проверка стиля кода
+# Запуск тестов
 bash
 
-## Проверка стиля
+    # Запуск всех тестов
+poetry run pytest
+
+    # Запуск с измерением покрытия
+poetry run pytest --cov=src --cov-report=html
+
+    # Запуск конкретного теста
+poetry run pytest tests/test_search_utils.py -v
+
+# Проверка стиля кода
+bash
+
+    # Проверка стиля
 flake8
 
-## Форматирование кода
+    # Форматирование кода
 black .
 
-## Сортировка импортов
+    # Сортировка импортов
 isort .
 
-## Проверка типов
+    # Проверка типов
 mypy src
 
-Использование
-Импорт функций
+# Использование
+## Импорт функций
 python
 
 from src.processing import filter_by_state, sort_by_date
-from generators.generators import card_number_generator
+from src.generators import card_number_generator
+from src.search_utils import search_by_description, count_by_categories
+from src.file_readers import read_csv_file, read_excel_file, read_json_file
 
 ## Примеры работы
 Фильтрация операций
@@ -116,22 +170,30 @@ operations = [
     {'id': 615064591, 'state': 'CANCELED', 'date': '2018-10-14T08:21:33.419441'}
 ]
 
-### Фильтрация по умолчанию (EXECUTED)
+## Фильтрация по умолчанию (EXECUTED)
 filtered_operations = filter_by_state(operations)
 
-### Фильтрация по CANCELED
+## Фильтрация по CANCELED
 cancelled_operations = filter_by_state(operations, 'CANCELED')
 
-Декоратор логирования
-Описание
+## Поиск по описанию
+python
+    # Найти все переводы 
+transfers = search_by_description(operations, "Перевод")
+print(f"Найдено переводов: {len(transfers)}")
+
+## Декоратор логирования
 
 Декоратор log предназначен для логирования выполнения функций.
-Параметры
+
+## Параметры
 
     filename (опционально) - имя файла для записи логов
 
 ## Примеры использования
 python
+
+from src.decorators import log
 
 @log()
 def my_function(x, y):
@@ -140,18 +202,22 @@ def my_function(x, y):
 @log(filename="mylog.txt")
 def another_function():
     # код функции
+    pass
 
 # Тестирование
 
-    Текущее покрытие: 84%
-    Покрытие нового модуля file_readers.py: 79%
-    Цель: 100% покрытие тестами
+    Показатель	                Значение
+    Всего тестов	            59
+    Покрытие search_utils.py	100%
+    Покрытие file_readers.py	66%
+    Покрытие utils.py	        65%
+    Общее покрытие       	    82%
 
 ## Генерация отчета о покрытии
 bash
 
-pytest --cov=src --cov-report=html
-open htmlcov/index.html
+poetry run pytest --cov=src --cov-report=html
+# Откройте htmlcov/index.html в браузере
 
 ## Вклад в проект
 
@@ -159,7 +225,7 @@ open htmlcov/index.html
 
     Внесите изменения
 
-    Создайте Pull Request
+    Создайте Pull Request в develop
 
     Дождитесь ревью
  

@@ -85,3 +85,17 @@ def get_transaction_amount(transaction: Dict[str, Any]) -> float:
     except (ValueError, TypeError, AttributeError) as e:
         utils_logger.error(f"Ошибка при получении суммы: {e}")
         return 0.0
+
+
+def filter_by_currency(transactions: List[Dict[str, Any]], currency: str = "RUB") -> List[Dict[str, Any]]:
+    """
+    Фильтрует транзакции по валюте.
+
+    Args:
+        transactions: Список транзакций
+        currency: Код валюты (по умолчанию 'RUB')
+
+    Returns:
+        List[Dict[str, Any]]: Отфильтрованный список
+    """
+    return [t for t in transactions if t.get("operationAmount", {}).get("currency", {}).get("code") == currency]

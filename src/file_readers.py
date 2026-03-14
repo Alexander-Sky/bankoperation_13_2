@@ -3,6 +3,8 @@
 """
 
 import csv
+import json
+import logging
 from typing import Any, Dict, List
 
 import pandas as pd
@@ -103,4 +105,28 @@ def read_csv_with_pandas(file_path: str) -> List[Dict[str, Any]]:
         return []
     except Exception as e:
         print(f"Ошибка при чтении CSV файла с pandas: {e}")
+        return []
+
+
+def read_json_file(file_path: str) -> List[Dict[str, Any]]:
+    """
+    Читает JSON-файл и возвращает список словарей с транзакциями.
+
+    Args:
+        file_path: Путь к JSON-файлу
+
+    Returns:
+        List[Dict[str, Any]]: Список транзакций или пустой список в случае ошибки
+    """
+    try:
+        with open(file_path, "r", encoding="utf-8") as file:
+            data = json.load(file)
+            if isinstance(data, list):
+                return data
+            return []
+    except FileNotFoundError:
+        logging.error(f"Файл {file_path} не найден")
+        return []
+    except json.JSONDecodeError as e:
+        logging.error(f"Ошибка декодирования JSON: {e}")
         return []
