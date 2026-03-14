@@ -1,9 +1,9 @@
 """
 Модуль для чтения финансовых транзакций из CSV и Excel файлов.
 """
-
-import json
+import logging
 import csv
+import json
 from typing import Any, Dict, List
 
 import pandas as pd
@@ -118,7 +118,7 @@ def read_json_file(file_path: str) -> List[Dict[str, Any]]:
         List[Dict[str, Any]]: Список транзакций или пустой список в случае ошибки
     """
     try:
-        with open(file_path, 'r', encoding='utf-8') as file:
+        with open(file_path, "r", encoding="utf-8") as file:
             data = json.load(file)
             if isinstance(data, list):
                 return data

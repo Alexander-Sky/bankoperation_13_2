@@ -87,7 +87,7 @@ def get_transaction_amount(transaction: Dict[str, Any]) -> float:
         return 0.0
 
 
-def filter_by_currency(transactions: List[Dict[str, Any]], currency: str = 'RUB') -> List[Dict[str, Any]]:
+def filter_by_currency(transactions: List[Dict[str, Any]], currency: str = "RUB") -> List[Dict[str, Any]]:
     """
     Фильтрует транзакции по валюте.
 
@@ -98,7 +98,4 @@ def filter_by_currency(transactions: List[Dict[str, Any]], currency: str = 'RUB'
     Returns:
         List[Dict[str, Any]]: Отфильтрованный список
     """
-    return [
-        t for t in transactions
-        if t.get('operationAmount', {}).get('currency', {}).get('code') == currency
-    ]
+    return [t for t in transactions if t.get("operationAmount", {}).get("currency", {}).get("code") == currency]

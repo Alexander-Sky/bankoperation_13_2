@@ -1,6 +1,6 @@
 import re
-from typing import List, Dict, Any
 from collections import Counter
+from typing import Any, Dict, List
 
 
 def search_by_description(transactions: List[Dict[str, Any]], search_str: str) -> List[Dict[str, Any]]:
@@ -12,12 +12,12 @@ def search_by_description(transactions: List[Dict[str, Any]], search_str: str) -
 
     result = []
     for t in transactions:
-        description = t.get('description', '')
+        description = t.get("description", "")
         if pattern.search(description):
             print(f"НАЙДЕНО: {description}")
             result.append(t)
 
-    #print(f"Найдено: {len(result)}") #-для проверки вывода
+    # print(f"Найдено: {len(result)}") #-для проверки вывода
     return result
 
 
@@ -35,7 +35,7 @@ def count_by_categories(transactions: List[Dict[str, Any]], categories: List[str
     result = {category: 0 for category in categories}
 
     for transaction in transactions:
-        description = transaction.get('description', '').lower()
+        description = transaction.get("description", "").lower()
         for category in categories:
             if category.lower() in description:
                 result[category] += 1

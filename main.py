@@ -3,23 +3,19 @@
 Предоставляет интерактивный интерфейс для выбора файла, фильтрации и сортировки.
 """
 
+import logging
+from typing import Any, Dict, List
+
+from src.file_readers import read_csv_file, read_excel_file, read_json_file
 from src.processing import filter_by_state, sort_by_date
 from src.search_utils import search_by_description
 from src.utils import filter_by_currency
 
-import logging
-from typing import List, Dict, Any
-
-from src.file_readers import read_csv_file, read_excel_file, read_json_file
-
 # Настройка логирования
 logging.basicConfig(
     level=logging.INFO,
-    format='%(asctime)s - %(filename)s - %(levelname)s - %(message)s',
-    handlers=[
-        logging.FileHandler('app.log', encoding='utf-8'),
-        logging.StreamHandler()
-    ]
+    format="%(asctime)s - %(filename)s - %(levelname)s - %(message)s",
+    handlers=[logging.FileHandler("app.log", encoding="utf-8"), logging.StreamHandler()],
 )
 
 
@@ -54,10 +50,10 @@ def get_status_filter() -> str:
     while True:
         status = input("Пользователь: ").strip().upper()
         if status in valid_statuses:
-            print(f"Операции отфильтрованы по статусу \"{status}\"")
+            print(f'Операции отфильтрованы по статусу "{status}"')
             return status
         else:
-            print(f"Статус операции \"{status}\" недоступен.")
+            print(f'Статус операции "{status}" недоступен.')
 
 
 def get_sort_choice() -> tuple[bool, bool]:
@@ -128,11 +124,11 @@ def main() -> None:
     # Загрузка транзакций
     transactions = []
     if file_choice == 1:
-        transactions = read_json_file('data/operations.json')
+        transactions = read_json_file("data/operations.json")
     elif file_choice == 2:
-        transactions = read_csv_file('data/transactions.csv')
+        transactions = read_csv_file("data/transactions.csv")
     else:
-        transactions = read_excel_file('data/transactions_excel.xlsx')
+        transactions = read_excel_file("data/transactions_excel.xlsx")
 
     if not transactions:
         print("Не удалось загрузить транзакции или файл пуст.")
@@ -157,7 +153,7 @@ def main() -> None:
     logging.info(f"После фильтра по статусу: {len(filtered)} транзакций")
 
     if ruble_only:
-        filtered = filter_by_currency(filtered, 'RUB')
+        filtered = filter_by_currency(filtered, "RUB")
         logging.info(f"После фильтра по рублям: {len(filtered)} транзакций")
 
     if search_str:
