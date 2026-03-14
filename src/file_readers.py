@@ -1,9 +1,10 @@
 """
 Модуль для чтения финансовых транзакций из CSV и Excel файлов.
 """
-import logging
+
 import csv
 import json
+import logging
 from typing import Any, Dict, List
 
 import pandas as pd
