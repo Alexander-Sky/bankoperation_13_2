@@ -6,19 +6,19 @@ from collections import Counter
 def search_by_description(transactions: List[Dict[str, Any]], search_str: str) -> List[Dict[str, Any]]:
     """
     Ищет транзакции по строке в описании с использованием регулярных выражений.
-
-    Args:
-        transactions: Список транзакций
-        search_str: Строка для поиска
-
-    Returns:
-        List[Dict[str, Any]]: Транзакции, в описании которых найдена строка
     """
+    print(f"Поиск '{search_str}' в {len(transactions)} транзакциях")
     pattern = re.compile(re.escape(search_str), re.IGNORECASE)
-    return [
-        t for t in transactions
-        if pattern.search(t.get('description', ''))
-    ]
+
+    result = []
+    for t in transactions:
+        description = t.get('description', '')
+        if pattern.search(description):
+            print(f"НАЙДЕНО: {description}")
+            result.append(t)
+
+    print(f"Найдено: {len(result)}")
+    return result
 
 
 def count_by_categories(transactions: List[Dict[str, Any]], categories: List[str]) -> Dict[str, int]:
