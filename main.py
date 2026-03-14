@@ -6,6 +6,8 @@
 import logging
 from typing import List, Dict, Any
 
+from src.file_readers import read_csv_file, read_excel_file, read_json_file
+
 # Настройка логирования
 logging.basicConfig(
     level=logging.INFO,
@@ -15,11 +17,6 @@ logging.basicConfig(
         logging.StreamHandler()
     ]
 )
-
-# Импорты (добавим позже)
-# from src.file_readers import read_csv_file, read_excel_file, read_json_file
-# from src.processing import filter_by_state, sort_by_date
-# from src.utils import filter_by_currency, search_by_description
 
 
 def print_welcome() -> None:
@@ -124,6 +121,20 @@ def main() -> None:
     print(f"Для обработки выбран {file_type}-файл.")
     logging.info(f"Выбран {file_type}-файл")
 
+    # ========== ШАГ 2: ЗАГРУЗКА ТРАНЗАКЦИЙ ==========
+    transactions = []
+    if file_choice == 1:
+        transactions = read_json_file('data/operations.json')
+    elif file_choice == 2:
+        transactions = read_csv_file('data/transactions.csv')
+    else:
+        transactions = read_excel_file('data/transactions_excel.xlsx')
+
+    if not transactions:
+        print("Не удалось загрузить транзакции или файл пуст.")
+        return
+    # ================================================
+
     status = get_status_filter()
     logging.info(f"Выбран статус: {status}")
 
@@ -137,7 +148,6 @@ def main() -> None:
     if search_str:
         logging.info(f"Поиск по строке: {search_str}")
 
-    # TODO: Загрузить транзакции из выбранного файла
     # TODO: Применить фильтры
     # TODO: Отсортировать
     # TODO: Вывести результат
