@@ -17,7 +17,7 @@ def search_by_description(transactions: List[Dict[str, Any]], search_str: str) -
             print(f"НАЙДЕНО: {description}")
             result.append(t)
 
-    print(f"Найдено: {len(result)}")
+    #print(f"Найдено: {len(result)}") #-для проверки вывода
     return result
 
 
