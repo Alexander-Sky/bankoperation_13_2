@@ -125,7 +125,7 @@ def main() -> None:
     print(f"Для обработки выбран {file_type}-файл.")
     logging.info(f"Выбран {file_type}-файл")
 
-    # ========== ШАГ 2: ЗАГРУЗКА ТРАНЗАКЦИЙ ==========
+    # Загрузка транзакций
     transactions = []
     if file_choice == 1:
         transactions = read_json_file('data/operations.json')
@@ -137,7 +137,7 @@ def main() -> None:
     if not transactions:
         print("Не удалось загрузить транзакции или файл пуст.")
         return
-    # ================================================
+    logging.info(f"Загружено {len(transactions)} транзакций")
 
     status = get_status_filter()
     logging.info(f"Выбран статус: {status}")
@@ -152,11 +152,23 @@ def main() -> None:
     if search_str:
         logging.info(f"Поиск по строке: {search_str}")
 
-    # TODO: Применить фильтры
-    # TODO: Отсортировать
-    # TODO: Вывести результат
+    # Применяем фильтры
+    filtered = filter_by_state(transactions, status)
+    logging.info(f"После фильтра по статусу: {len(filtered)} транзакций")
 
-    print_transactions([])  # временно
+    if ruble_only:
+        filtered = filter_by_currency(filtered, 'RUB')
+        logging.info(f"После фильтра по рублям: {len(filtered)} транзакций")
+
+    if search_str:
+        filtered = search_by_description(filtered, search_str)
+        logging.info(f"После поиска по строке '{search_str}': {len(filtered)} транзакций")
+
+    if sort_by_date_flag:
+        filtered = sort_by_date(filtered, not sort_reverse)  # sort_by_date ожидает reverse=True для убывания
+        logging.info(f"После сортировки: {len(filtered)} транзакций")
+
+    print_transactions(filtered)
 
 
 if __name__ == "__main__":
